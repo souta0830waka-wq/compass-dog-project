@@ -2,6 +2,16 @@
 <html lang="ja"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="商品のQRから開く、COMPASS DOG PROJECTのページ。迷子札ではありません。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="COMPASS DOG PROJECT">
+<meta property="og:title" content="助けられる命がある。｜COMPASS DOG PROJECT">
+<meta property="og:description" content="保護犬の居場所を増やす、犬のためのものづくり。">
+<meta property="og:url" content="https://compassdogproject.com/q">
+<meta property="og:image" content="https://compassdogproject.com/assets/q-shelter-dog.jpg">
+<meta property="og:image:width" content="600"><meta property="og:image:height" content="750">
+<meta property="og:image:alt" content="助けられる命がある。写真はPexelsのシェルターの犬で、COMPASSの活動写真ではありません">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://compassdogproject.com/q">
 <link rel="icon" href="data:,"><title>我々は、保護犬活動を応援しています｜COMPASS DOG PROJECT</title>
 <link rel="stylesheet" href="/assets/site.css"><style>
 /* /q only */
@@ -20,6 +30,14 @@
 .q-support-note{max-width:34em;font-size:13px;line-height:1.8;color:var(--muted);margin:16px 0 6px}
 .q-disclosure{max-width:36em;background:var(--mist);border-left:5px solid var(--orange);border-radius:0 18px 18px 0;padding:18px 20px;margin:24px 0 8px;color:var(--navy);font-size:15px;font-weight:800;line-height:1.85}
 @media(min-width:700px){.q-photo{max-width:560px;margin-left:auto;margin-right:auto}.q-design img{max-height:680px;object-fit:cover;object-position:center 42%}}
+.q-actions{display:grid;gap:14px;margin:22px 0 8px}
+.q-action{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:84px;background:var(--navy);color:#fff;border-radius:24px;padding:22px;text-decoration:none;border:2px solid var(--navy)}
+.q-action.secondary{background:#fff;color:var(--navy);border-color:var(--line)}
+.q-action b{display:block;font-size:clamp(19px,5vw,28px);line-height:1.3}
+.q-action small{display:block;font-size:13px;font-weight:800;margin-top:5px;opacity:.78}
+.q-action .go{font-size:28px;font-weight:900;color:var(--orange);flex:0 0 auto}
+.q-share-sub{font-size:13px;color:var(--muted);margin:12px 2px 0}
+.q-share-sub button{font:inherit;font-weight:900;color:var(--navy);background:none;border:0;border-bottom:2px solid var(--orange);padding:6px 0;cursor:pointer}
 </style></head><body>
 <a class="skip" href="#main">本文へ進む</a>
 <main id="main">
@@ -65,8 +83,12 @@
 <p class="q-support-note">寄付や募金ではありません。実物を届ける、最初の生産のための予約販売です。価格、サイズ、納期は、サンプルで確かめてから出します。</p>
 <p class="q-disclosure">利益が出るブランドを育てて、寄付もして、保護犬の居場所を増やす。それがCOMPASSの形です。寄付の実績はまだありません。寄付したら、日付と届け先を報告します。</p>
 <p class="q-support-note">運営：若杉颯大（個人）。現在は最初の商品のサンプル確認中です。開始したら、このページからクラウドファンディングへ進めるようにします。</p>
-<p class="q-support-note"><b>今できるのは、見届けること。</b></p>
-<a class="q-product" href="https://www.instagram.com/compassdogproject" target="_blank" rel="noopener"><span><b>Instagramで進捗を追う</b><small>@compassdogproject</small></span><span class="tag">今できること</span></a>
+<p class="q-support-note"><b>今できるのは、見届けること。広めること。</b></p>
+<div class="q-actions">
+<a class="q-action" href="https://www.instagram.com/compassdogproject" target="_blank" rel="noopener"><span><b>Instagramをフォローする</b><small>@compassdogproject</small></span><span class="go">→</span></a>
+<a class="q-action secondary" id="q-story" href="/assets/q-shelter-dog.jpg" download="compass-story.jpg"><span><b>ストーリーで活動を広める</b><small>@compassdogproject 入りの画像を共有</small></span><span class="go">→</span></a>
+</div>
+<p class="q-share-sub">ストーリーで @compassdogproject をメンションすると、私たちにも届きます。　<button type="button" id="q-copy">リンクをコピー</button> <span id="q-copy-ok" role="status"></span></p>
 </div></section>
 
 <section class="band mist q-band"><div class="in">
@@ -74,4 +96,59 @@
 <p class="note q-note">このQRは迷子札ではありません。犬へは、飼い主さんの許可なく近づかないでください。</p>
 </div></section>
 </main>
+<script>
+(function(){
+var url="https://compassdogproject.com/q";
+var text="助けられる命がある。保護犬の居場所を増やすCOMPASS DOG PROJECT";
+var story=document.getElementById("q-story");
+function makeStory(){
+  return new Promise(function(resolve,reject){
+    var img=new Image();
+    img.onload=function(){
+      var c=document.createElement("canvas");c.width=1080;c.height=1920;
+      var x=c.getContext("2d");
+      x.fillStyle="#0b2340";x.fillRect(0,0,1080,1920);
+      var scale=Math.max(1080/img.width,1120/img.height),w=img.width*scale,h=img.height*scale;
+      x.drawImage(img,(1080-w)/2,Math.min(0,(1120-h)*0.32),w,h);
+      x.fillStyle="#f06414";x.fillRect(0,1120,1080,12);
+      x.textBaseline="top";
+      x.fillStyle="#ffb287";x.font="900 30px sans-serif";x.fillText("COMPASS DOG PROJECT",80,1195);
+      x.fillStyle="#ffffff";x.font="900 76px sans-serif";x.fillText("助けられる命がある。",76,1255);
+      x.fillStyle="#eef4f7";x.font="800 44px sans-serif";
+      x.fillText("保護犬の居場所を増やす、",80,1375);x.fillText("犬のためのものづくり。",80,1440);
+      x.fillStyle="#ffffff";
+      if(x.roundRect){x.beginPath();x.roundRect(80,1570,920,115,58);x.fill()}else x.fillRect(80,1570,920,115);
+      x.fillStyle="#0b2340";x.font="900 46px sans-serif";x.textAlign="center";
+      x.fillText("@compassdogproject",540,1602);x.textAlign="left";
+      x.fillStyle="#ffffff";x.font="800 36px sans-serif";x.fillText("フォローして、見届けてください。",80,1745);
+      x.fillStyle="#b4c6d6";x.font="400 21px sans-serif";
+      x.fillText("写真：Pexels / Sara Ghadersahi（COMPASSの活動写真ではありません）",80,1840);
+      c.toBlob(function(b){b?resolve(b):reject(new Error("canvas"))},"image/jpeg",0.88);
+    };
+    img.onerror=reject;img.src="/assets/q-shelter-dog.jpg";
+  });
+}
+story.addEventListener("click",function(e){
+  if(!window.HTMLCanvasElement)return;
+  e.preventDefault();
+  makeStory().then(function(b){
+    var file=window.File?new File([b],"compass-story.jpg",{type:"image/jpeg"}):null;
+    if(file&&navigator.share&&navigator.canShare&&navigator.canShare({files:[file]}))
+      return navigator.share({files:[file],title:"COMPASS DOG PROJECT",text:text});
+    var a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="compass-story.jpg";
+    document.body.appendChild(a);a.click();a.remove();
+    setTimeout(function(){URL.revokeObjectURL(a.href)},4000);
+  }).catch(function(err){
+    if(err&&err.name==="AbortError")return;
+    window.location.href="/assets/q-shelter-dog.jpg";
+  });
+});
+document.getElementById("q-copy").addEventListener("click",function(){
+  var ok=document.getElementById("q-copy-ok");
+  function done(){ok.textContent="コピーしました"}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text+" "+url).then(done).catch(function(){ok.textContent=url})}
+  else ok.textContent=url;
+});
+})();
+</script>
 </body></html>
