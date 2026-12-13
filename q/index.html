@@ -18,6 +18,7 @@
 .q-band .q-intro{margin-bottom:30px}
 .q-ask{font-size:clamp(27px,7.2vw,44px);line-height:1.38}
 .q-support-note{max-width:34em;font-size:13px;line-height:1.8;color:var(--muted);margin:16px 0 6px}
+.q-disclosure{max-width:36em;background:var(--mist);border-left:5px solid var(--orange);border-radius:0 18px 18px 0;padding:18px 20px;margin:24px 0 8px;color:var(--navy);font-size:15px;font-weight:800;line-height:1.85}
 @media(min-width:700px){.q-photo{max-width:560px;margin-left:auto;margin-right:auto}.q-design img{max-height:680px;object-fit:cover;object-position:center 42%}}
 </style></head><body>
 <a class="skip" href="#main">本文へ進む</a>
@@ -44,7 +45,7 @@
 </div></section>
 
 <section class="band mist q-band"><div class="in">
-<p class="q-intro">今見てくれた犬服は、保護犬の居場所を増やしたいCOMPASSの最初の一着です。買うことでも、応援することでも参加できます。</p>
+<p class="q-intro">今見てくれた犬服は、保護犬の居場所を増やしたいCOMPASSの最初の一着です。販売と応援の受付は、実物と条件が揃ってから始めます。</p>
 <p class="kicker">ITEM</p>
 <h2 class="q-ask">商品を買って応援して<br>くださいませんか？</h2>
 <p class="q-support-note">この服の先に、保護犬の居場所を増やす活動があります。そして、その運動が更なる運動を引き起こすことを願っています。</p>
@@ -58,28 +59,14 @@
 </a>
 </div></section>
 
-<section class="band q-band"><div class="in">
+<section class="band q-band" id="support"><div class="in">
 <p class="kicker">SUPPORT</p>
 <h2 class="q-ask">プロジェクトを応援して<br>くださいませんか？ <span class="q-status">準備中</span></h2>
-<p class="q-support-note">プロジェクトを応援してくださると、保護犬の居場所を増やす活動の力になります。</p>
-<p class="q-amount-label">金額</p>
-<p class="q-amount-now" id="q-amount-now" aria-live="polite">500円</p>
-<div class="q-amounts" aria-label="応援金額の近道。まだ受け付けていません">
-<button type="button" data-amount="100">100円</button><button type="button" data-amount="500">500円</button><button type="button" data-amount="1000">1,000円</button><button type="button" data-amount="3000">3,000円</button>
-</div>
-<div class="q-slider">
-<label for="q-amount-range">100円から100,000円まで動かす</label>
-<input id="q-amount-range" type="range" min="0" max="1000" step="1" value="233" aria-describedby="q-amount-note">
-<div class="q-slider-ends" aria-hidden="true"><span>100円</span><span>100,000円</span></div>
-</div>
-<div class="q-custom">
-<label for="q-custom-amount">自分で金額を書く（100円〜100,000円）</label>
-<div class="q-custom-row"><input id="q-custom-amount" type="text" inputmode="numeric" autocomplete="off" value="500" aria-describedby="q-amount-error"><span>円</span></div>
-<p class="q-amount-error" id="q-amount-error" aria-live="polite"></p>
-</div>
-<p class="note" id="q-amount-note">金額を動かしても、何も確定しません。受付が始まっても、支払いの前に金額の確認があります。</p>
-<button class="q-pay" type="button" disabled>応援する（準備中）</button>
-<p class="note q-preparing">応援の受付は準備中です。まだお支払いも送信もできません。</p>
+<p class="q-support-note">プロジェクトを応援してくださると、COMPASSを育てる力になります。</p>
+<p class="q-disclosure">応援金は寄付ではありません。COMPASSの事業資金として、商品開発・制作・広報・運営などに使います。保護団体へそのまま送金されるものではなく、配分の内訳は公開していません。</p>
+<p class="q-support-note">運営：若杉颯大（個人）。現在は犬服のサンプル確認中で、寄付の実績はまだありません。応援の受付方法が決まったら、ここでお知らせします。</p>
+<p class="q-support-note"><b>今できるのは、見届けること。</b></p>
+<a class="q-product" href="https://www.instagram.com/compassdogproject" target="_blank" rel="noopener"><span><b>Instagramで進捗を追う</b><small>@compassdogproject</small></span><span class="tag">今できること</span></a>
 </div></section>
 
 <section class="band mist q-band"><div class="in">
@@ -87,56 +74,4 @@
 <p class="note q-note">このQRは迷子札ではありません。犬へは、飼い主さんの許可なく近づかないでください。</p>
 </div></section>
 </main>
-<script>
-(function(){
-  var MIN=100, MAX=100000, amount=500;
-  var range=document.getElementById('q-amount-range');
-  var input=document.getElementById('q-custom-amount');
-  var now=document.getElementById('q-amount-now');
-  var error=document.getElementById('q-amount-error');
-  var buttons=[].slice.call(document.querySelectorAll('.q-amounts button'));
-  function posFromAmount(v){ return Math.round(1000*Math.log(v/MIN)/Math.log(MAX/MIN)); }
-  function amountFromPos(p){
-    if(p<=0) return MIN;
-    if(p>=1000) return MAX;
-    var raw=MIN*Math.pow(MAX/MIN,p/1000);
-    var step=raw<1000?100:(raw<10000?500:1000);
-    return Math.min(MAX,Math.max(MIN,Math.round(raw/step)*step));
-  }
-  function show(v,keepInput){
-    amount=v;
-    now.textContent=v.toLocaleString('ja-JP')+'円';
-    range.value=posFromAmount(v);
-    range.setAttribute('aria-valuetext',v.toLocaleString('ja-JP')+'円');
-    if(!keepInput) input.value=v;
-    error.textContent='';
-    buttons.forEach(function(b){
-      var on=Number(b.dataset.amount)===v;
-      b.classList.toggle('on',on);
-      b.setAttribute('aria-pressed',on?'true':'false');
-    });
-  }
-  range.addEventListener('input',function(){ show(amountFromPos(Number(range.value))); });
-  buttons.forEach(function(b){ b.addEventListener('click',function(){ show(Number(b.dataset.amount)); }); });
-  function typed(){
-    var text=input.value.replace(/[,，\s]/g,'');
-    if(!/^\d+$/.test(text)) return null;
-    var v=Number(text);
-    return (v>=MIN&&v<=MAX)?v:null;
-  }
-  input.addEventListener('input',function(){
-    var v=typed();
-    if(v===null){ error.textContent='100円〜100,000円の金額で書いてください。'; return; }
-    show(v,true);
-  });
-  function settle(){
-    var v=typed();
-    if(v===null){ input.value=amount; error.textContent='100円〜100,000円の範囲外は使えません。'; return; }
-    show(v);
-  }
-  input.addEventListener('blur',settle);
-  input.addEventListener('keydown',function(e){ if(e.key==='Enter'){ e.preventDefault(); settle(); } });
-  show(amount);
-})();
-</script>
 </body></html>
