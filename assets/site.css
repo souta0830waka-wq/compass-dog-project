@@ -116,3 +116,4 @@ footer p{font-size:14px;color:#b9cbdd}
  html{scroll-behavior:auto}
  .hero-media video{display:none}
 }
+.mist .btn.disabled{color:var(--muted);border-color:#9db0c0;background:#fff}
