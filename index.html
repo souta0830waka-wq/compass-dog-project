@@ -30,18 +30,31 @@ footer .fbrand{margin-bottom:36px}
 footer p{margin-bottom:22px;line-height:2}
 footer .fsns{margin:42px 0 24px;gap:24px}
 @media(max-width:560px){main .band{padding:96px 22px}main h2{margin-bottom:36px}main .coat{margin:40px 0 38px}main .rows article{padding:36px 0}}
+</style><style>
+/* Short immersive entrance, homepage proposal only */
+.immersive{position:relative;height:260svh;background:#07100f}
+.immersive-sticky{position:sticky;top:0;height:100svh;overflow:hidden;background:#07100f}
+.immersive video,.immersive .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
+.immersive-shade{position:absolute;inset:0;background:linear-gradient(to top,rgba(3,10,12,.88),rgba(3,10,12,.08) 52%,rgba(3,10,12,.28))}
+.immersive-copy{position:absolute;left:0;right:0;bottom:0;padding:0 24px 72px;color:#fff;max-width:920px;margin:auto}
+.immersive-copy .mark{font-size:11px;font-weight:900;letter-spacing:.34em;margin-bottom:28px}
+.immersive-copy h1{font-family:"Hiragino Mincho ProN","Yu Mincho",serif;font-size:clamp(38px,10vw,72px);font-weight:600;line-height:1.35;letter-spacing:.04em;margin:0 0 26px}
+.immersive-copy p{font-size:15px;letter-spacing:.08em;line-height:2;margin:0}
+.immersive .scroll{position:absolute;right:22px;bottom:24px;color:#fff;font-size:10px;letter-spacing:.32em}
+.immersive .skip-film{top:18px}
+@media(prefers-reduced-motion:reduce){.immersive{height:100svh}.immersive video{display:none}}
 </style></head><body>
 <a class="skip" href="#main">本文へ進む</a><header class="site"><div class="in"><a class="brand" href="/" aria-label="COMPASS DOG PROJECT トップ">COMPASS <svg class="star" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 0l4 16 16 4-16 4-4 16-4-16L0 20l16-4z"/></svg><span>DOG PROJECT</span></a><nav aria-label="主なページ"><a href="/c001/">犬服</a><a href="/report/">活動報告</a><a href="/contact/">問い合わせ</a></nav></div></header>
-<section class="hero">
-<div class="hero-media"><img class="hero-img" src="/assets/dogrun-poster.jpg" alt="ドッグランを駆け回る犬たち（イメージ）" fetchpriority="high"><video id="hero-video" muted loop playsinline preload="none" aria-hidden="true" data-src="/assets/dogrun.mp4"></video></div>
-<div class="scrim"></div>
-<a class="skip-film" href="#main">演出を飛ばす</a>
-<div class="hero-copy"><p class="kicker light">COMPASS DOG PROJECT — NAGOYA</p>
+<section class="immersive" id="immersive">
+<div class="immersive-sticky">
+<img class="poster" src="/assets/immersive-poster.webp" alt="霧の杉林を犬と歩く後ろ姿（生成映像）">
+<video id="immersive-video" muted playsinline preload="auto" poster="/assets/immersive-poster.webp" aria-hidden="true"><source src="/assets/immersive.mp4" type="video/mp4"></video>
+<div class="immersive-shade"></div><a class="skip-film" href="#main">演出を飛ばす</a>
+<div class="immersive-copy"><p class="mark">COMPASS DOG PROJECT</p>
 <h1>我々は、<br>保護犬活動を<br>応援しています。</h1>
-<p class="lead">助けられる命がある。<br>犬のためのものづくりを、犬服から始めます。</p>
-<div class="cta-row"><a class="btn orange" href="/c001/">犬服C001を見る</a><a class="btn ghost" href="/report/">活動報告</a></div></div>
-<span class="scroll-hint" aria-hidden="true">SCROLL ↓</span><span class="film-note">イメージ映像</span>
-</section>
+<p>助けられる命がある。</p></div>
+<span class="scroll">SCROLL ↓</span><span class="film-note">生成映像</span>
+</div></section>
 <main id="main">
 <section class="band navy"><svg class="contours" viewBox="0 0 800 500" preserveAspectRatio="none" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6">
 <path d="M-40 470 C140 360 220 500 380 400 S640 250 850 340"/><path d="M-40 400 C140 290 220 430 380 330 S640 180 850 270"/>
@@ -138,4 +151,15 @@ footer .fsns{margin:42px 0 24px;gap:24px}
 <p>名古屋から始める、個人の犬のためのものづくりプロジェクトです。<br>助けられる命がある。迷った存在に、進む方向を。</p>
 <p class="fsns"><a href="https://www.instagram.com/compassdogproject" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@compassdogproject" target="_blank" rel="noopener">TikTok</a><a href="https://www.threads.com/@compassdogproject" target="_blank" rel="noopener">Threads</a><span>@compassdogproject</span></p>
 <p class="fnav"><a href="/">トップ</a>　<a href="/c001/">犬服C001</a>　<a href="/report/">活動報告</a>　<a href="/contact/">問い合わせ</a></p></div></footer>
+<script>
+(function(){
+ var sec=document.getElementById('immersive'),v=document.getElementById('immersive-video');
+ if(!sec||!v||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ var ready=false,ticking=false;
+ v.addEventListener('loadedmetadata',function(){ready=true;update();});
+ function update(){ticking=false;if(!ready||!v.duration)return;var r=sec.getBoundingClientRect(),travel=sec.offsetHeight-innerHeight,p=Math.min(1,Math.max(0,-r.top/travel));v.currentTime=p*(v.duration-.05);}
+ addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(update);}},{passive:true});
+ addEventListener('resize',update);
+})();
+</script>
 </body></html>
