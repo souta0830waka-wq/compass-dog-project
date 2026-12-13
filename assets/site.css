@@ -138,3 +138,16 @@ footer p{font-size:14px;color:#b9cbdd}
  .hero:not(.q-hero) .hero-copy h1{font-size:clamp(38px,10vw,52px);margin-bottom:14px}
  .hero:not(.q-hero) .lead{font-size:17px}
 }
+/* QR landing only */
+.q-band{padding:clamp(52px,10vw,80px) 20px}
+.q-status{display:inline-block;vertical-align:middle;background:var(--orange);color:#fff;border-radius:999px;padding:5px 14px;font-size:13px;letter-spacing:.08em}
+.q-amounts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:620px;margin:28px 0 14px}
+.q-amounts span{display:grid;place-items:center;min-height:68px;border:2px solid #b8c7d4;border-radius:18px;background:#f4f7f9;color:#60758c;font-size:clamp(18px,5vw,24px);font-weight:900}
+.q-preparing{margin:0;font-weight:800}
+.q-product{display:flex;justify-content:space-between;align-items:center;gap:16px;background:#fff;border:2px solid var(--line);border-radius:24px;padding:26px;text-decoration:none}
+.q-product b{display:block;color:var(--navy);font-size:clamp(24px,6vw,34px);line-height:1.25}
+.q-product small{display:block;color:var(--muted);font-size:14px;font-weight:800;margin-top:4px}
+.q-product .tag{margin:0;white-space:nowrap}
+.q-home small{display:block;color:#ffb287;font-size:14px;letter-spacing:.08em;margin-bottom:12px}
+.q-note{margin-top:22px}
+@media(max-width:420px){.q-product{align-items:flex-start;flex-direction:column}.q-amounts{gap:8px}}
