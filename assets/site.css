@@ -41,7 +41,7 @@ p{margin:0 0 16px}
 .btn.orange{background:var(--orange);color:#fff}
 .btn.navy-btn{background:var(--navy);color:#fff}
 .btn.ghost{background:rgba(11,35,64,.55);color:#fff;border-color:rgba(255,255,255,.85)}
-.btn.disabled{background:transparent;color:#b9cbdd;border-color:#5b7592;pointer-events:none}
+.btn.disabled{background:transparent;color:#40566e;border-color:#8aa0b6;pointer-events:none}
 .cta-row{display:flex;gap:10px;flex-wrap:wrap}
 /* hero */
 .hero{position:relative;height:calc(100svh - 52px);min-height:600px;overflow:hidden;background:var(--navy);color:#fff}

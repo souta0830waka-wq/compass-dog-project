@@ -1,0 +1,4 @@
+{
+  "buildCommand": "rm -rf dist && mkdir dist && cp -R index.html 404.html assets c001 q report contact dist/ && base64 -d assets/dogrun-poster.jpg.b64 > dist/assets/dogrun-poster.jpg && base64 -d assets/dogrun.mp4.b64 > dist/assets/dogrun.mp4 && rm -f dist/assets/*.b64 dist/assets/dogrun.js dist/assets/poster.css dist/assets/.binary-test",
+  "outputDirectory": "dist"
+}
